@@ -1,0 +1,108 @@
+next add an AI-powered body fat percentage estimation using smartphone camera images with high accuracy and realistic fitness analysis.
+
+Core Goal:
+Estimate human body fat percentage from front and side body photos using computer vision and deep learning. The app should work for both men and women and provide consistent progress tracking over time.
+
+Main Features:
+1. Camera-Based Body Fat Estimation
+- Capture front, side, and optional back photos
+- Detect body landmarks and proportions using AI pose estimation
+- Estimate body fat percentage using visual fat distribution, waist ratio, muscle definition, and body shape
+- Output:
+  - Estimated body fat %
+  - Confidence score
+  - Body category (lean, athletic, average, overweight, obese)
+  - Estimated lean mass and fat mass
+
+2. AI/ML Pipeline
+- Use MediaPipe or MoveNet for pose/body landmark detection
+- Use segmentation model to isolate body from background
+- Train regression model on body image dataset mapped to actual body-fat percentages
+- Combine:
+  - Waist-to-height ratio
+  - Shoulder-to-waist ratio
+  - Abdomen contour
+  - Limb fat distribution
+  - Muscle visibility
+- Use ensemble model:
+  - CNN + body measurements + regression layer
+- Add calibration using:
+  - gender
+  - age
+  - height
+  - weight
+
+3. Accuracy Improvements
+- Require neutral standing pose
+- Enforce consistent camera distance
+- Use body alignment guides on screen
+- Detect poor lighting and reject bad images
+- Detect oversized clothing and request tighter outfit
+- Use temporal smoothing:
+  - compare with previous scans
+  - prevent unrealistic jumps
+- Provide confidence percentage
+
+4. User Experience
+- Clean modern UI
+- Live silhouette overlay for correct positioning
+- Progress dashboard with charts
+- Weekly/monthly fat percentage trends
+- Before/after comparison
+- Dark mode support
+
+5. Privacy
+- Process images locally when possible
+- Encrypt stored images
+- Allow delete-all-data option
+- No unnecessary cloud upload
+
+6. Advanced Features
+- Muscle mass estimation
+- BMI + FFMI calculation
+- Body symmetry analysis
+- AI fitness recommendations
+- Fat distribution heatmap
+- Automatic posture correction
+
+7. Technical Stack
+Frontend:
+- Flutter or React Native
+
+Backend:
+- Python FastAPI or Node.js
+
+AI Models:
+- TensorFlow / PyTorch
+- MediaPipe
+- OpenCV
+
+Database:
+- Firebase or Supabase
+
+8. Dataset Recommendations
+Train on datasets containing:
+- Full-body images
+- DEXA scan labels
+- Navy body-fat measurements
+- Diverse ethnicities and body types
+
+9. Output Example
+Body Fat: 17.8%
+Confidence: 86%
+Category: Athletic
+Lean Mass: 63 kg
+Fat Mass: 13.5 kg
+
+10. Important Constraints
+- Do not claim medical-grade accuracy
+- Mention estimates may vary ±3–5%
+- Optimize for consistency over exactness
+- Ensure fair performance across skin tones and genders
+
+11. Bonus Features
+- AR body scan
+- 3D body reconstruction
+- Smartwatch integration
+- Nutrition recommendations
+- AI coach chatbot
